@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Vishak Baddur Sadanand: software engineer. marimo contributor, GSoC 2026, distributed systems, AWS serverless and agentic AI.">
+<meta name="description" content="Vishak Baddur Sadanand: software engineer. marimo and Apache Airflow contributor, GSoC 2026, distributed systems, AWS serverless and agentic AI.">
 <title>Vishak Baddur Sadanand</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -302,6 +302,8 @@ section { margin-bottom: 6rem; }
 .pr-title { font-family: var(--mono); font-size: 0.75rem; color: var(--text); line-height: 1.4; flex: 1; }
 .pr-badge { font-family: var(--mono); font-size: 0.5625rem; letter-spacing: 0.08em; color: #28c840; border: 1px solid #1a4a22; padding: 2px 0.375rem; white-space: nowrap; flex-shrink: 0; }
 .pr-desc { font-size: 0.75rem; color: var(--text-2); line-height: 1.7; margin-bottom: 0.625rem; }
+.pr-badge.open { color: var(--amber); border-color: var(--amber-dim); }
+.pr-badge.review { color: var(--text-2); border-color: var(--border-bright); }
 .pr-link { font-family: var(--mono); font-size: 0.625rem; color: var(--amber); text-decoration: none; letter-spacing: 0.06em; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
 .pr-link:hover { border-color: var(--amber); }
 
@@ -408,7 +410,8 @@ footer a:hover { color: var(--amber); }
       <li><a href="#space"><span class="panel-link-arrow">&gt;</span> 01 Space and soil</a></li>
       <li><a href="#builds"><span class="panel-link-arrow">&gt;</span> 02 Build it to understand it</a></li>
       <li><a href="#opensource"><span class="panel-link-arrow">&gt;</span> 03 Other people's code</a></li>
-      <li><a href="#gsoc"><span class="panel-link-arrow">&gt;</span> 04 Proposal vs. code</a></li>
+      <li><a href="#airflow"><span class="panel-link-arrow">&gt;</span> 04 Something bigger</a></li>
+      <li><a href="#gsoc"><span class="panel-link-arrow">&gt;</span> 05 Proposal vs. code</a></li>
       <li><a href="#os"><span class="panel-link-arrow">&gt;</span> Off the clock</a></li>
       <li><a href="#skills"><span class="panel-link-arrow">&gt;</span> Stack</a></li>
       <li><a href="#contact"><span class="panel-link-arrow">&gt;</span> Next chapter</a></li>
@@ -418,6 +421,7 @@ footer a:hover { color: var(--amber); }
 
     <div class="panel-section-label">Latest Activity</div>
     <ul class="activity-log">
+      <li class="activity-item"><span class="activity-tag">MERGED</span>Apache Airflow: deprecated pathspec API replaced in Dag discovery, marked for 3.4 backport</li>
       <li class="activity-item"><span class="activity-tag">MERGED</span>PR #10086: 62x autoreload speedup via functools.cache</li>
       <li class="activity-item"><span class="activity-tag">BUILT</span>CloudPulse: 100,000 of 100,000 synthetic events, none lost or double-counted</li>
       <li class="activity-item"><span class="activity-tag">BUILT</span>Flowforge: 0 lost or duplicated tasks in a 510K-task run</li>
@@ -439,8 +443,8 @@ footer a:hover { color: var(--amber); }
       <p class="section-eyebrow reveal">// prologue</p>
       <h1 class="manifesto-statement reveal">I find the bugs <span class="highlight">nobody else</span> wants to touch.</h1>
       <div class="manifesto-divider reveal"></div>
-      <p class="manifesto-sub reveal">This is how I got here: a satellite, a notebook with 22k stars, and a race condition that only appeared when I killed a process on purpose. Eight merged PRs. A multi-agent pipeline shipped for GSoC. A workflow engine I tried to break until it stopped losing tasks. An AWS pipeline that counted 100,000 of 100,000 events exactly once. Not demos. Actual working software.</p>
-      <p class="manifesto-sub reveal" style="transition-delay:0.05s">MS CS from UIC (4.0 GPA). F-1 OPT, available now. Based in Chicago, open to relocating. The kind of engineer who reads the diff before pushing back on the maintainer, and has the counterexample ready.</p>
+      <p class="manifesto-sub reveal">This is how I got here: a satellite, a notebook with 22k stars, and a race condition that only appeared when I killed a process on purpose. Eight merged PRs in marimo and a merged fix in Apache Airflow (47k+ stars). A multi-agent pipeline shipped for GSoC. A workflow engine I tried to break until it stopped losing tasks. An AWS pipeline that counted 100,000 of 100,000 events exactly once. Not demos. Actual working software.</p>
+      <p class="manifesto-sub reveal" style="transition-delay:0.05s">MS CS from UIC (4.0 GPA). F-1 OPT, available now. Based in Chicago, open to relocating.</p>
     </section>
 
     <section id="space">
@@ -534,12 +538,12 @@ footer a:hover { color: var(--amber); }
       <div class="story reveal">
         <p>Then I started reading other people's code the way I read a stack trace: all the way down. <strong>marimo</strong> is a reactive Python notebook used by thousands of AI/ML researchers (22k+ stars). I found bugs. I fixed them. Eight times, since March 2026.</p>
         <p>The one that took longest: a disabled cell kept showing its ancestor's error after recovery. The cause lived in <strong>three layers</strong>: the wrong backend code path, stale snapshot timing, and a frontend state machine that never cleared the errored flag. 24 commits, 4 maintainers.</p>
-        <p>The one I like best is an argument. A maintainer suggested a fix for Ruff's blank-line rules. I showed a counterexample where it corrupted output, and my approach was the one that merged. The quiet one: one cached <em>realpath</em> call in a hot path took autoreload from <strong>12ms to 0.17ms per cell (62x)</strong>.</p>
+        <p>The one I like best is a formatter mystery. Ruff applied the wrong blank-line rules to notebook cells, because it sees each cell as a whole file while on disk every cell is wrapped in a function. I wrapped cells before formatting and unwrapped them with AST parsing. The quiet one: one cached <em>realpath</em> call in a hot path took autoreload from <strong>12ms to 0.17ms per cell (62x)</strong>.</p>
         <p><a class="pr-link" href="https://github.com/marimo-team/marimo/pulls?q=is:pr+author:VishakBaddur+is:merged" target="_blank">view all 8 PRs</a></p>
       </div>
       <ul class="pr-list reveal">
         <li class="pr-item"><div class="pr-row"><span class="pr-title">Fixed disabled cells permanently displaying ancestor errors after recovery</span><span class="pr-badge">MERGED</span></div><p class="pr-desc">3-layer root cause: wrong backend code path, stale snapshot timing, transitionCell() not clearing the errored flag. Fix moves recovery into _run_cells() with a pre-run snapshot, broadcasts broadcast_empty_output, patches the frontend state machine. 24 commits. 4 maintainers.</p><a class="pr-link" href="https://github.com/marimo-team/marimo/pull/8784" target="_blank">PR #8784</a></li>
-        <li class="pr-item"><div class="pr-row"><span class="pr-title">Fixed RuffFormatter applying wrong blank-line rules to cell code</span><span class="pr-badge">MERGED</span></div><p class="pr-desc">ruff treats stdin as file scope (E302) but on disk cells are wrapped in def _(): (E301). Wrapped cells before formatting, unwrapped via AST parsing, used skip_wrap set for comment-only cells. Pushed back on the maintainer's suggested fix with an empirical counterexample; my approach was merged.</p><a class="pr-link" href="https://github.com/marimo-team/marimo/pull/9889" target="_blank">PR #9889</a></li>
+        <li class="pr-item"><div class="pr-row"><span class="pr-title">Fixed RuffFormatter applying wrong blank-line rules to cell code</span><span class="pr-badge">MERGED</span></div><p class="pr-desc">ruff treats stdin as file scope (E302) but on disk cells are wrapped in def _(): (E301). Wrapped cells before formatting, unwrapped via AST parsing, used skip_wrap set for comment-only cells.</p><a class="pr-link" href="https://github.com/marimo-team/marimo/pull/9889" target="_blank">PR #9889</a></li>
         <li class="pr-item"><div class="pr-row"><span class="pr-title">Built syntax highlighting for Python code blocks in LSP hover docs</span><span class="pr-badge">MERGED</span></div><p class="pr-desc">Traced the full render path from LSP response through formatContents() to DOM. Injected a custom markdownRenderer using @lezer/python and @lezer/highlight with light-dark() theming. Zero new dependencies. 5019 tests pass.</p><a class="pr-link" href="https://github.com/marimo-team/marimo/pull/9824" target="_blank">PR #9824</a></li>
         <li class="pr-item"><div class="pr-row"><span class="pr-title">Fixed autoreload performance regression: 12ms/cell to 0.17ms (62x)</span><span class="pr-badge">MERGED</span></div><p class="pr-desc">_is_user_module() called os.path.realpath on every module on every check(). Added @functools.cache-decorated _normalized_path() memoizing by __file__ string. 62x speedup on a 20-cell notebook.</p><a class="pr-link" href="https://github.com/marimo-team/marimo/pull/10086" target="_blank">PR #10086</a></li>
         <li class="pr-item"><div class="pr-row"><span class="pr-title">Fixed mo.status.spinner silently lost inside vstack/hstack</span><span class="pr-badge">MERGED</span></div><p class="pr-desc">Eager HTML serialization in _FlexContainerHtml baked frozen strings at construction time. Redesigned to hold live child references and rebuild on every flush.</p><a class="pr-link" href="https://github.com/marimo-team/marimo/pull/8626" target="_blank">PR #8626</a></li>
@@ -549,8 +553,29 @@ footer a:hover { color: var(--amber); }
       </ul>
     </section>
 
-    <section id="gsoc">
+    <section id="airflow">
       <p class="chapter-no reveal">chapter 04</p>
+      <p class="section-eyebrow reveal">// apache_airflow</p>
+      <h2 class="section-heading reveal">Then I pointed the same habit at something bigger.</h2>
+      <div class="story reveal">
+        <p><strong>Apache Airflow</strong> is the workflow orchestrator behind a huge number of data pipelines (47k+ stars). I started where the code does its most invisible work: the Task SDK, the supervisor that starts and manages task processes, and the test infrastructure around it.</p>
+        <p>My first merged fix replaced a deprecated pathspec API in the shared Dag-discovery library, the code that scans every Dag folder, with matching behavior kept identical. While testing the fallback for older versions I found that pathspec 0.9.x, which Airflow's own dependency bounds still allow, <strong>already fails on main</strong>. The fix is marked for backport to the 3.4 line.</p>
+        <p>I also review other people's pull requests, and I review them by running them. On a GC-freeze change I found it would undo a memory optimization in LocalExecutor and Celery workers, and the author changed the fix. On macOS I found that another PR no longer imported once merged with current main. On a fork-deadlock fix I reproduced the deadlock on Python 3.12 and confirmed the regression test fails without the fix.</p>
+        <p><a class="pr-link" href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3AVishakBaddur+is%3Amerged" target="_blank">view merged Airflow PRs</a></p>
+      </div>
+      <ul class="pr-list reveal">
+        <li class="pr-item"><div class="pr-row"><span class="pr-title">Stop using deprecated pathspec GitWildMatchPattern for .airflowignore</span><span class="pr-badge">MERGED</span></div><p class="pr-desc">Replaced a deprecated API in the shared Dag-discovery library that scans every Dag folder, keeping matching behavior identical and falling back for older pathspec versions. Merged and marked for backport to the 3.4 line. While testing the fallback, I found that pathspec 0.9.x, still allowed by Airflow's dependency bounds, already fails on main.</p><a class="pr-link" href="https://github.com/apache/airflow/pull/77567" target="_blank">PR #77567</a></li>
+        <li class="pr-item"><div class="pr-row"><span class="pr-title">Stop using deprecated pytest config.inicfg in test plugins</span><span class="pr-badge open">OPEN</span></div><p class="pr-desc">Removes a pytest deprecation from the plugin that turns deprecation warnings into test failures across the repository.</p><a class="pr-link" href="https://github.com/apache/airflow/pull/77358" target="_blank">PR #77358</a></li>
+        <li class="pr-item"><div class="pr-row"><span class="pr-title">Review: GC freeze for forked task processes</span><span class="pr-badge review">REVIEWED</span></div><p class="pr-desc">Found that freezing the garbage collector per task would undo the same memory optimization in LocalExecutor and Celery workers; the author changed the fix. Then caught that the new check failed on Python 3.12, which starts with 375 frozen objects, and verified the final version on Python 3.10 to 3.14.</p><a class="pr-link" href="https://github.com/apache/airflow/pull/77020" target="_blank">PR #77020</a></li>
+        <li class="pr-item"><div class="pr-row"><span class="pr-title">Review: run task callbacks in fresh interpreters</span><span class="pr-badge review">REVIEWED</span></div><p class="pr-desc">Ran the PR on macOS, where its new code path is the default, and found it no longer imported once merged with current main. The author applied the verified one-line fix; I re-verified it on the branch and on a merge with main.</p><a class="pr-link" href="https://github.com/apache/airflow/pull/73380" target="_blank">PR #73380</a></li>
+        <li class="pr-item"><div class="pr-row"><span class="pr-title">Review: fork deadlock with OpenTelemetry</span><span class="pr-badge review">REVIEWED</span></div><p class="pr-desc">Independently reproduced the fix on Python 3.12: the regression test passes with the fix and deadlocks without it.</p><a class="pr-link" href="https://github.com/apache/airflow/pull/77283" target="_blank">PR #77283</a></li>
+        <li class="pr-item"><div class="pr-row"><span class="pr-title">Review: tests_common plugin in system tests</span><span class="pr-badge review">REVIEWED</span></div><p class="pr-desc">Verified the change locally, including under pytest-xdist workers. The PR was merged.</p><a class="pr-link" href="https://github.com/apache/airflow/pull/77389" target="_blank">PR #77389</a></li>
+      </ul>
+      <div class="work-tags reveal"><span class="tag">Python</span><span class="tag">Task SDK</span><span class="tag">pytest</span><span class="tag">Dag discovery</span><span class="tag">Code review</span></div>
+    </section>
+
+    <section id="gsoc">
+      <p class="chapter-no reveal">chapter 05</p>
       <p class="section-eyebrow reveal">// google_summer_of_code_2026</p>
       <h2 class="section-heading reveal">The proposal said AI. The code said otherwise.</h2>
       <div class="story reveal">
@@ -615,6 +640,7 @@ const statuses = [
   "compiling latest project...",
   "training: one-arm pull-up, handstand push-ups, planche",
   "8 PRs merged to marimo",
+  "airflow: merged fix, marked for 3.4 backport",
   "kill -9 worker: state recovered in 10-63ms",
   "510K tasks: 0 lost, 0 duplicated",
   "cloudpulse: 100,000 of 100,000 events, exactly once",
@@ -624,7 +650,7 @@ const statuses = [
   "watching NBA highlights...",
   "raft: leader re-elected in 181-293ms (12 kill runs)",
   "raft: 130 to 5,100 writes/sec after profiling",
-  "reading the diff before pushing back",
+  "tracing the root cause, three layers down",
   "available for the right opportunity",
   "gsoc 2026: pipeline shipped",
 ];
