@@ -536,7 +536,7 @@ footer a:hover { color: var(--amber); }
       <p class="section-eyebrow reveal">// open_source</p>
       <h2 class="section-heading reveal">The bugs I couldn't leave alone.</h2>
       <div class="story reveal">
-        <p>Then I started reading other people's code the way I read a stack trace: all the way down. <strong>marimo</strong> is a reactive Python notebook used by thousands of AI/ML researchers (22k+ stars). I found bugs. I fixed them. Eight times, since March 2026.</p>
+        <p>Then I started reading other people's code the way I read a stack trace: all the way down. <strong>marimo</strong> is a reactive Python notebook used by thousands of AI/ML researchers (22k+ stars). I found bugs. I fixed them. Eight times, between March and November 2026.</p>
         <p>The one that took longest: a disabled cell kept showing its ancestor's error after recovery. The cause lived in <strong>three layers</strong>: the wrong backend code path, stale snapshot timing, and a frontend state machine that never cleared the errored flag. 24 commits, 4 maintainers.</p>
         <p>The one I like best is a formatter mystery. Ruff applied the wrong blank-line rules to notebook cells, because it sees each cell as a whole file while on disk every cell is wrapped in a function. I wrapped cells before formatting and unwrapped them with AST parsing. The quiet one: one cached <em>realpath</em> call in a hot path took autoreload from <strong>12ms to 0.17ms per cell (62x)</strong>.</p>
         <p><a class="pr-link" href="https://github.com/marimo-team/marimo/pulls?q=is:pr+author:VishakBaddur+is:merged" target="_blank">view all 8 PRs</a></p>
